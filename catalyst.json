@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "targets": [
+      "web_app_function",
+      "middleware_integration",
+      "add_user_api"
+    ],
+    "ignore": [],
+    "source": "functions"
+  },
+  "slate": [
+    {
+      "name": "web-app",
+      "source": "/home/pranav/catalyst-workspace/web-app"
+    }
+  ]
+}

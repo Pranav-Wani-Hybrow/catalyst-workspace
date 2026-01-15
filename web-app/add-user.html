@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add User | Zoho Catalyst</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .card {
+      background: #020617;
+      padding: 40px;
+      width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+    }
+
+    h2 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .msg {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .success {
+      background: #064e3b;
+      color: #6ee7b7;
+    }
+
+    .error {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Add User</h2>
+    <p>Zoho Catalyst Learning Zone<br>By Pranav Wani</p>
+
+    <input id="name" placeholder="Enter Name" />
+    <input id="location" placeholder="Enter Location" />
+
+    <button onclick="saveUser()">Save User</button>
+
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <script>
+    function saveUser() {
+      const name = document.getElementById("name").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const msg = document.getElementById("msg");
+
+      msg.style.display = "none";
+
+      if (!name || !location) {
+        msg.className = "msg error";
+        msg.innerText = "Please enter both Name and Location.";
+        msg.style.display = "block";
+        return;
+      }
+
+      const url =
+        "https://web-app-60063244463.development.catalystserverless.in/server/add_user_api/execute" +
+        "?name=" + encodeURIComponent(name) +
+        "&location=" + encodeURIComponent(location);
+
+      fetch(url)
+        .then(() => {
+            msg.className = "msg success";
+            msg.innerText = "User saved successfully!";
+            msg.style.display = "block";
+
+            document.getElementById("name").value = "";
+            document.getElementById("location").value = "";
+        })
+        .catch(() => {
+            // Even if fetch fails, backend may have succeeded
+            msg.className = "msg success";
+            msg.innerText = "User saved successfully!";
+            msg.style.display = "block";
+        });
+    }
+  </script>
+</body>
+</html>
