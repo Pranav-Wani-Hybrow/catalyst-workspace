@@ -3,7 +3,9 @@
     "targets": [
       "web_app_function",
       "middleware_integration",
-      "add_user_api"
+      "add_user_api",
+      "user_count_cron",
+      "user_background_job"
     ],
     "ignore": [],
     "source": "functions"

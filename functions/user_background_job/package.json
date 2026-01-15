@@ -1,0 +1,9 @@
+{
+	"name": "user_background_job",
+	"version": "1.0.0",
+	"main": "index.js",
+	"author": "Pranav Wani",
+	"dependencies": {
+		"zcatalyst-sdk-node": "latest"
+	}
+}
